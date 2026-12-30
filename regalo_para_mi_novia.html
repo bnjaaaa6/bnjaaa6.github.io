@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ☁️ Nuestros Recuerdos</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Tipografías con vibra de diario/carta hecha a mano -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        paper: '#FDFBF4',
+                        paperWarm: '#F8F3E6',
+                        skyLight: '#EAF4FE',
+                        skyPastel: '#B8DCF8',
+                        skyBlue: '#79B8EC',
+                        miku: '#48C9C0',
+                        ink: '#2A3F54',
+                        inkSoft: '#637A91',
+                        blush: '#F5CAD6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =================================================================
+           ESTÉTICA SCRAPBOOK / CUADERNO KAWAII (SOLO RESOLUCIÓN 9:16)
+           ================================================================= */
+
+        /* Fondo exterior suave cuando se ve en pantallas más anchas que 9:16 */
+        body {
+            background-color: #E6F1FC;
+        }
+
+        /* Marco estricto 9:16 (ocupa 100% en celular y se centra en PC) */
+        .frame-9-16 {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100dvh;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #FDFBF4;
+            background-image:
+                linear-gradient(to right, rgba(138, 190, 235, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(138, 190, 235, 0.16) 1px, transparent 1px);
+            background-size: 24px 24px;
+            box-shadow: 0 20px 50px -20px rgba(42, 63, 84, 0.25);
+        }
+
+        /* Borde superior de puntilla / encaje azul pastel */
+        .lace-top {
+            height: 18px;
+            width: 100%;
+            background-image: radial-gradient(circle at 12px 0px, #B8DCF8 10px, transparent 10.8px);
+            background-size: 24px 18px;
+            background-repeat: repeat-x;
+            opacity: 0.75;
+        }
+
+        /* Hoja de papel de carta con líneas sutiles */
+        .letter-paper {
+            background-color: #FFFEFA;
+            background-image: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent 31px,
+                    rgba(167, 208, 244, 0.32) 31px,
+                    rgba(167, 208, 244, 0.32) 32px);
+            box-shadow:
+                0 12px 30px -14px rgba(42, 63, 84, 0.18),
+                0 1px 3px rgba(42, 63, 84, 0.06);
+        }
+
+        /* Hoja de libreta para la lista de momentos (con margen vertical) */
+        .notebook-page {
+            background-color: #FFFEFA;
+            box-shadow:
+                0 14px 32px -16px rgba(42, 63, 84, 0.16),
+                0 2px 5px rgba(42, 63, 84, 0.05);
+        }
+
+        /* Post-it crema / azul clarito */
+        .sticky-note {
+            background-color: #F4F9FF;
+            box-shadow:
+                4px 8px 18px -6px rgba(42, 63, 84, 0.16),
+                inset 0 0 0 1px rgba(184, 220, 248, 0.6);
+        }
+
+        /* Cintas washi estampadas (cuadritos vichy azul y turquesa Miku) */
+        .washi-blue {
+            background-color: rgba(184, 220, 248, 0.68);
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+            background-size: 10px 10px;
+            box-shadow: 0 1px 2px rgba(42, 63, 84, 0.08);
+        }
+
+        .washi-miku {
+            background-color: rgba(72, 201, 192, 0.38);
+            background-image: repeating-linear-gradient(45deg,
+                    rgba(255, 255, 255, 0.45) 0px,
+                    rgba(255, 255, 255, 0.45) 4px,
+                    transparent 4px,
+                    transparent 8px);
+            box-shadow: 0 1px 2px rgba(42, 63, 84, 0.08);
+        }
+
+        .washi-cream {
+            background-color: rgba(245, 202, 214, 0.55);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.65) 1.5px, transparent 1.5px);
+            background-size: 8px 8px;
+            box-shadow: 0 1px 2px rgba(42, 63, 84, 0.08);
+        }
+
+        /* Efecto sticker troquelado (contorno blanco + sombrita suave) */
+        .sticker-img {
+            filter:
+                drop-shadow(2px 0 0 #ffffff) drop-shadow(-2px 0 0 #ffffff) drop-shadow(0 2px 0 #ffffff) drop-shadow(0 -2px 0 #ffffff) drop-shadow(0 6px 10px rgba(42, 63, 84, 0.14));
+            transition: transform 0.3s ease;
+        }
+
+        .sticker-btn:hover .sticker-img {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        /* Polaroid realista */
+        .polaroid-paper {
+            background: #FFFFFF;
+            box-shadow:
+                0 12px 26px -10px rgba(42, 63, 84, 0.2),
+                0 2px 5px rgba(42, 63, 84, 0.07);
+        }
+
+        .polaroid-paper:hover {
+            box-shadow:
+                0 20px 36px -12px rgba(42, 63, 84, 0.26),
+                0 4px 10px rgba(121, 184, 236, 0.2);
+        }
+
+        /* Animaciones suaves */
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(var(--rot, 0deg));
+            }
+
+            50% {
+                transform: translateY(-7px) rotate(var(--rot, 0deg));
+            }
+        }
+
+        .float-sticker {
+            animation: floatSlow 4.8s ease-in-out infinite;
+        }
+
+        @keyframes fallSparkle {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.95;
+            }
+
+            100% {
+                transform: translateY(105vh) rotate(280deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        @keyframes popToast {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 8px) scale(0.95);
+            }
+
+            15% {
+                opacity: 1;
+                transform: translate(-50%, 0px) scale(1);
+            }
+
+            85% {
+                opacity: 1;
+                transform: translate(-50%, -3px) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -10px) scale(0.97);
+            }
+        }
+
+        .toast-anim {
+            animation: popToast 2.4s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="text-ink font-sans antialiased selection:bg-skyPastel/60 overflow-x-hidden">
+
+    <!-- Capa de destellos / corazoncitos -->
+    <div id="particles-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+    <!-- =====================================================================
+         1. PANTALLA DE CARGA — REVELANDO POLAROIDS (9:16)
+         ===================================================================== -->
+    <div id="loading-screen"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#E6F1FC] transition-opacity duration-700">
+        <div class="frame-9-16 relative flex flex-col items-center justify-center px-6">
+            <!-- Encaje arriba también en la carga -->
+            <div class="lace-top absolute top-0 left-0 right-0"></div>
+
+            <!-- Pila de Polaroids -->
+            <div id="loader-polaroids" class="relative w-56 h-72 mb-6 flex items-center justify-center">
+                <!-- Generado desde JS -->
+            </div>
+
+            <!-- Barra de progreso tipo cinta finita -->
+            <div class="w-full max-w-[280px] text-center">
+                <p id="loader-message" class="font-hand text-2xl text-ink mb-2">
+                    Revelando nuestras fotos...
+                </p>
+                <div class="w-full h-2 bg-white/90 border border-skyPastel rounded-full overflow-hidden p-0.5">
+                    <div id="loader-bar"
+                        class="h-full bg-gradient-to-r from-skyPastel via-skyBlue to-miku rounded-full transition-all duration-150 ease-out"
+                        style="width: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-between mt-2.5 text-xs text-inkSoft">
+                    <span id="loader-percent" class="tabular-nums">0%</span>
+                    <button id="skip-loader-btn" type="button"
+                        class="underline underline-offset-4 decoration-skyPastel hover:text-ink transition-colors">
+                        Saltar intro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. CONTENIDO PRINCIPAL — FORMATO VERTICAL 9:16 (SCRAPBOOK)
+         ===================================================================== -->
+    <div id="main-content" class="frame-9-16 relative opacity-0 transition-opacity duration-1000 overflow-x-clip">
+
+        <!-- Puntilla azul pastel arriba de toda la página -->
+        <div class="lace-top"></div>
+
+        <!-- Botón flotante discreto dentro del marco 9:16 -->
+        <div class="sticky top-3 z-40 flex justify-end px-4 pointer-events-none">
+            <button id="music-toggle-btn" type="button"
+                class="pointer-events-auto inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-skyPastel rounded-full px-3.5 py-2 shadow-sm hover:shadow transition-all active:scale-95 text-xs font-semibold text-ink">
+                <span id="music-dot" class="w-2 h-2 rounded-full bg-miku"></span>
+                <span id="music-label">♪ Melodía</span>
+            </button>
+        </div>
+
+        <!-- CONTENEDOR DEL DIARIO (9:16) -->
+        <main class="relative px-5 pt-4 pb-16">
+
+            <!-- ===============================================================
+                 ENCABEZADO VERTICAL + STICKERS VISIBLES EN 9:16
+                 =============================================================== -->
+            <header class="relative text-center mb-14 pt-6">
+
+                <!-- STICKER 1: CINNAMOROLL (Arriba izquierda) -->
+                <button type="button" class="sticker-btn float-sticker absolute -top-2 -left-1 w-20 focus:outline-none"
+                    style="--rot: -7deg;" data-msg="pensando siempre en ti ☁️">
+                    <img id="sticker-cinnamoroll-1" src="" alt="Cinnamoroll"
+                        class="sticker-img w-full h-auto object-contain rounded-2xl">
+                </button>
+
+                <!-- STICKER 2: CHIIKAWA (Arriba derecha, siempre visible en 9:16) -->
+                <button type="button" class="sticker-btn float-sticker absolute top-2 -right-1 w-16 focus:outline-none"
+                    style="--rot: 8deg; animation-delay: 1.2s;"
+                    data-msg="Contigo hasta los días normales son los mejores ✦">
+                    <img id="sticker-chiikawa-1" src="" alt="Chiikawa"
+                        class="sticker-img w-full h-auto object-contain rounded-2xl">
+                </button>
+
+                <!-- Moño delicado azul cielo -->
+                <div class="flex justify-center mb-2.5 text-skyBlue">
+                    <svg class="w-12 h-8" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M40 24 C30 10, 10 8, 12 22 C14 34, 30 30, 40 24 Z" fill="#EAF4FE" />
+                        <path d="M40 24 C50 10, 70 8, 68 22 C66 34, 50 30, 40 24 Z" fill="#EAF4FE" />
+                        <circle cx="40" cy="24" r="4.5" fill="#B8DCF8" />
+                        <path d="M37 28 C32 36, 26 42, 22 44" />
+                        <path d="M43 28 C48 36, 54 42, 58 44" />
+                    </svg>
+                </div>
+
+                <p class="font-hand text-xl text-skyBlue mb-1">
+                    ✦ hecho con mucho cariño para ti ✦
+                </p>
+
+                <h1 class="font-serif text-4xl font-medium text-ink leading-tight mb-3 px-4">
+                    Un pedacito de <span class="italic text-skyBlue">nosotros</span>
+                </h1>
+
+                <p class="text-sm text-inkSoft max-w-xs mx-auto leading-relaxed">
+                    Armé este pequeño recuerdo con algunas de nuestras fotos y las cosas que me
+                    hacen tan feliz estando contigo, para que nunca se te olvide que te amo.
+                </p>
+
+                <!-- Separador de estrellitas y puntitos -->
+                <div class="flex items-center justify-center gap-3 mt-6 text-skyBlue/75 text-xs tracking-widest">
+                    <span class="w-12 border-t border-dashed border-skyPastel"></span>
+                    <span>♡ ✦ ♪</span>
+                    <span class="w-12 border-t border-dashed border-skyPastel"></span>
+                </div>
+            </header>
+
+            <!-- ===============================================================
+                 CARTA ESCRITA A MANO + POST-IT PEGADO (9:16)
+                 =============================================================== -->
+            <section class="relative mb-16">
+                <div class="relative">
+
+                    <!-- Cinta washi arriba de la hoja de carta -->
+                    <div class="washi-blue absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-6 -rotate-1 z-10"></div>
+
+                    <!-- Hoja de carta real -->
+                    <article class="letter-paper relative rounded-sm px-6 py-9 -rotate-[0.5deg]">
+                        <div class="flex items-center justify-between gap-2 mb-5 text-xs text-inkSoft/80">
+                            <span class="font-hand text-xl text-skyBlue">Para mi persona favorita,</span>
+                        </div>
+
+                        <p class="font-serif italic text-2xl text-ink leading-relaxed mb-4">
+                            “Gracias por ser mi lugar tranquilo, mi risa favorita y la persona con la que siempre quiero
+                            compartir mis días.”
+                        </p>
+
+                        <p class="text-sm text-inkSoft leading-8 mb-4">
+                            Espero que este detalle te guste y logre alegrarte un poco el día. Sé que ha sido estresante
+                            la U y todo lo que has pasado últimamente, pero recuerda que siempre estaré para ti pase lo
+                            que pase, incluso después de cada discusión o pelea.
+                        </p>
+
+                        <p class="text-sm text-inkSoft leading-8 mb-4">
+                            De verdad admiro mucho el esfuerzo que le pones a todo, incluso cuando estás cansada o
+                            sientes que ya no das más. No tienes que cargar con todo sola; cuando necesites
+                            desconectarte un rato, conversar o simplemente no hacer nada, aquí voy a estar contigo.
+                        </p>
+
+                        <p class="text-sm text-inkSoft leading-8">
+                            Gracias por cada momento que compartimos y por hacerme tan feliz. Te amo muchísimo y
+                            espero que sigamos sumando muchos recuerdos más juntos. Gracias por hacerme mejor persona y
+                            por lo mucho que me ayudas sin saber de verdad qué tan feliz me haces. Quizás no siempre lo
+                            digo o no
+                            lo demuestro, pero en serio quiero estar contigo para siempre.
+                        </p>
+
+                        <p class="font-hand text-2xl text-right text-ink mt-5">
+                            — siempre tu monito ♡
+                        </p>
+
+                        <!-- STICKER 3: HATSUNE MIKU pegado abajo a la izquierda -->
+                        <button type="button"
+                            class="sticker-btn float-sticker absolute -bottom-7 -left-3 w-20 z-20 focus:outline-none"
+                            style="--rot: -8deg; animation-delay: 0.6s;"
+                            data-msg="Eres mi momento favorito de todos los días ♪">
+                            <img id="sticker-miku-1" src="" alt="Hatsune Miku"
+                                class="sticker-img w-full h-auto object-contain rounded-2xl">
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 GALERÍA POLAROID EN CASCADA VERTICAL (9:16)
+                 =============================================================== -->
+            <section class="relative mb-20">
+                <div class="text-center mb-10 relative">
+                    <span class="font-hand text-2xl text-miku">nuestro álbum</span>
+                    <h2 class="font-serif text-3xl font-medium text-ink mt-0.5">
+                        Fotos
+                    </h2>
+                    <p class="text-xs text-inkSoft mt-1.5">
+                        Toca cualquiera para verla en grande ✦
+                    </p>
+                </div>
+
+                <!-- Cascada vertical de Polaroids -->
+                <div id="polaroid-gallery" class="flex flex-col items-center gap-10">
+                    <!-- Se llena desde JS -->
+                </div>
+
+                <!-- STICKER 4: CINNAMOROLL decorando debajo de las fotos -->
+                <div class="flex justify-end mt-5 pr-1">
+                    <button type="button" class="sticker-btn float-sticker w-20 focus:outline-none"
+                        style="--rot: 5deg; animation-delay: 1.5s;" data-msg="te amo preciosa. ☁️">
+                        <img id="sticker-cinnamoroll-2" src="" alt="Cinnamoroll"
+                            class="sticker-img w-full h-auto object-contain rounded-2xl">
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 LISTA DE RAZONES Y MOMENTOS FELICES (HOJA DE LIBRETA 9:16)
+                 =============================================================== -->
+            <section class="relative mb-16">
+                <!-- Cintas en las esquinas de la libreta -->
+                <div class="washi-cream absolute -top-3 left-5 w-16 h-5 -rotate-6 z-10"></div>
+                <div class="washi-blue absolute -top-3 right-5 w-16 h-5 rotate-6 z-10"></div>
+
+                <!-- Hoja de libreta continua -->
+                <div class="notebook-page relative rounded-sm pl-9 pr-5 py-9">
+                    <!-- Línea vertical sutil de margen de cuaderno -->
+                    <div class="absolute top-0 bottom-0 left-6 w-px bg-blush/65"></div>
+
+                    <div class="mb-7">
+                        <span class="font-hand text-2xl text-skyBlue">pequeñas grandes cosas</span>
+                        <h2 class="font-serif text-3xl font-medium text-ink leading-tight">
+                            Razones y momentos que me hacen feliz contigo
+                        </h2>
+                    </div>
+
+                    <!-- Lista fluida con separadores punteados suaves -->
+                    <ol id="moments-list" class="divide-y divide-dashed divide-skyPastel/80">
+                        <!-- Se llena desde JS -->
+                    </ol>
+
+                    <!-- STICKER 5: CHIIKAWA asomándose en la esquina inferior derecha -->
+                    <button type="button"
+                        class="sticker-btn float-sticker absolute -bottom-7 -right-2 w-20 z-20 focus:outline-none"
+                        style="--rot: 6deg; animation-delay: 0.9s;" data-msg="Gracias por hacerme tan feliz siempre ♡">
+                        <img id="sticker-chiikawa-2" src="" alt="Chiikawa"
+                            class="sticker-img w-full h-auto object-contain rounded-2xl">
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 CIERRE DIRECTO SOBRE EL PAPEL (9:16)
+                 =============================================================== -->
+            <footer class="relative text-center pt-5 pb-6">
+                <div class="flex items-center justify-center gap-3 mb-5 text-skyBlue/75 text-xs">
+                    <span class="w-10 border-t border-dashed border-skyPastel"></span>
+                    <span>☁️ ♡ ♪</span>
+                    <span class="w-10 border-t border-dashed border-skyPastel"></span>
+                </div>
+
+                <!-- STICKER 6: MIKU pequeño en el cierre -->
+                <div class="flex justify-center mb-3">
+                    <button type="button" class="sticker-btn float-sticker w-16 focus:outline-none"
+                        style="--rot: -4deg;" data-msg="Te quiero muchoteee, hoy y siempre ♪">
+                        <img id="sticker-miku-2" src="" alt="Miku"
+                            class="sticker-img w-full h-auto object-contain rounded-2xl">
+                    </button>
+                </div>
+
+                <p class="font-serif italic text-3xl text-ink mb-2">
+                    Te amo muchísimo mi niñita linda ♡
+                </p>
+                <p class="text-sm text-inkSoft leading-relaxed mb-7 px-2">
+                    Por todos los momentos bonitos que ya vivimos y todos los que todavía nos faltan por estar
+                    juntos.
+                </p>
+
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <button id="replay-btn" type="button"
+                        class="w-full px-6 py-3 rounded-full text-sm font-semibold text-inkSoft bg-white/85 hover:bg-white border border-skyPastel transition-all active:scale-95">
+                        Volver a ver las Polaroids
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         3. VISOR DE POLAROID EN GRANDE (AJUSTADO A 9:16)
+         ===================================================================== -->
+    <div id="lightbox-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-sm p-5 opacity-0 transition-opacity duration-300">
+        <div id="lightbox-card"
+            class="relative max-w-[360px] w-full bg-white p-3.5 pb-7 rounded-sm shadow-2xl transform scale-95 transition-transform duration-300">
+
+            <button id="lightbox-close" type="button"
+                class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-white text-ink shadow-md hover:bg-skyLight transition-colors flex items-center justify-center text-sm"
+                aria-label="Cerrar">
+                ✕
+            </button>
+
+            <div class="w-full aspect-square overflow-hidden bg-skyLight">
+                <img id="lightbox-img" src="" alt="Foto ampliada" class="w-full h-full object-cover">
+            </div>
+
+            <p id="lightbox-caption" class="font-hand text-3xl text-ink text-center mt-4 px-2 leading-snug"></p>
+
+            <div class="flex items-center justify-between mt-4 px-1">
+                <button id="lightbox-prev" type="button"
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold text-inkSoft hover:text-ink hover:bg-skyLight transition-colors">
+                    ← Anterior
+                </button>
+                <span id="lightbox-counter" class="text-xs text-inkSoft tabular-nums">1 / 6</span>
+                <button id="lightbox-next" type="button"
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold text-inkSoft hover:text-ink hover:bg-skyLight transition-colors">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         4. PERSONALIZACIÓN SÚPER FÁCIL (FOTOS, STICKERS Y TEXTOS)
+         ===================================================================== -->
+    <script>
+        /* ===================================================================
+           A) TUS STICKERS DE CINNAMOROLL, MIKU Y CHIIKAWA
+           =================================================================== */
+        const STICKERS = {
+            cinnamoroll1: "cinnamoroll_1.png",
+            cinnamoroll2: "cinnamoroll_2.png",
+            miku1: "miku_1.png",
+            miku2: "miku_2.png",
+            chiikawa1: "chiikawa_1.png",
+            chiikawa2: "chiikawa_2.png"
+        };
+
+        /* ===================================================================
+           B) TUS FOTOS POLAROID (AUTOMÁTICAS Y ALEATORIAS)
+           =================================================================== */
+        const CARPETA_FOTOS = "";        // Ej: "" si están junto al HTML, o "fotos/" si están en una carpeta
+        const TOTAL_FOTOS = 14;          // Total de fotos (fotito (1).jpeg ... fotito (14).jpeg)
+        const CANTIDAD_LOADER = 4;       // Cuántas Polaroids mostrar en la pantalla de inicio
+        const CANTIDAD_A_MOSTRAR = 6;    // Cuántas fotos al azar mostrar en la galería (sin repetir)
+
+        const FRASES_POLAROID = [
+            "Ese día que no paramos de reír",
+            "Mi lugar favorito siempre es contigo",
+            "Contigo cualquier día se vuelve especial",
+            "Un recuerdo que guardo para siempre",
+            "Tu sonrisa es lo más lindo de mi día",
+            "Por muchos más momentos juntos",
+            "De mis recuerdos favoritos contigo",
+            "Qué bonito es coincidir contigo",
+            "Siempre me haces tan feliz ♡",
+            "Un ratito de pura felicidad"
+        ];
+
+        // Arreglos dinámicos que se llenan al azar en cada carga (sin repetir entre inicio y galería)
+        let FOTOS_LOADER = [];
+        let FOTOS = [];
+
+        function mezclarArray(lista) {
+            const copia = [...lista];
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
+
+        function generarFotosAleatorias() {
+            const todasLasRutas = [];
+            for (let i = 1; i <= TOTAL_FOTOS; i++) {
+                todasLasRutas.push(`${CARPETA_FOTOS}fotito (${i}).jpeg`);
+            }
+
+            const rutasMezcladas = mezclarArray(todasLasRutas);
+            const frasesMezcladas = mezclarArray(FRASES_POLAROID);
+            const cantLoader = Math.min(CANTIDAD_LOADER, TOTAL_FOTOS);
+            const cantGaleria = Math.min(CANTIDAD_A_MOSTRAR, Math.max(0, TOTAL_FOTOS - cantLoader));
+
+            FOTOS_LOADER = rutasMezcladas.slice(0, cantLoader).map((url, idx) => ({
+                url,
+                texto: frasesMezcladas[idx % frasesMezcladas.length]
+            }));
+
+            FOTOS = rutasMezcladas.slice(cantLoader, cantLoader + cantGaleria).map((url, idx) => ({
+                url,
+                texto: frasesMezcladas[(cantLoader + idx) % frasesMezcladas.length]
+            }));
+        }
+
+        /* ===================================================================
+           C) TU LISTA DE RAZONES Y MOMENTOS FELICES
+           =================================================================== */
+        const MOMENTOS = [
+            {
+                titulo: "Tu risa",
+                descripcion: "Cuando algo te da mucha risa y terminas haciéndome reír a mí."
+            },
+            {
+                titulo: "Escucharte hablar de lo que te gusta",
+                descripcion: "Me encanta verte emocionada contándome de Cinnamoroll, Miku, Chiikawa o cualquier detalle de tu día."
+            },
+            {
+                titulo: "Nuestras conversaciones sin reloj",
+                descripcion: "Podemos hablar de cualquier cosa durante horas y siempre siento que el tiempo vuela contigo."
+            },
+            {
+                titulo: "Tus abrazos",
+                descripcion: "Esa calma instantánea cuando me abrazas."
+            },
+            {
+                titulo: "Los planes simples juntos",
+                descripcion: "Comer algo rico o simplemente ver algo acostados, todo mejora si estás ahí."
+            },
+            {
+                titulo: "Todo lo que nos falta por vivir",
+                descripcion: "Me hace muy feliz imaginar todas las fotos, recuerdos y años que todavía nos esperan juntos."
+            }
+        ];
+
+        const MENSAJES_CARGA = [
+            "Canesota de poto...",
+            "Pegando los stickers...",
+            "Casi listo para ti ☁️"
+        ];
+
+        /* ===================================================================
+           LÓGICA INTERNA DE LA PÁGINA
+           =================================================================== */
+        const FALLBACK_FOTO = "https://placehold.co/600x600/EAF4FE/2A3F54?text=Nuestra+Foto";
+        const FALLBACK_STICKER = "https://placehold.co/200x200/EAF4FE/2A3F54?text=Sticker";
+        const ROTACIONES = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2"];
+        const WASHIS = ["washi-blue", "washi-miku", "washi-cream"];
+
+        const loadingScreen = document.getElementById("loading-screen");
+        const loaderPolaroids = document.getElementById("loader-polaroids");
+        const loaderBar = document.getElementById("loader-bar");
+        const loaderMessage = document.getElementById("loader-message");
+        const loaderPercent = document.getElementById("loader-percent");
+        const skipLoaderBtn = document.getElementById("skip-loader-btn");
+        const mainContent = document.getElementById("main-content");
+        const polaroidGallery = document.getElementById("polaroid-gallery");
+        const momentsList = document.getElementById("moments-list");
+        const replayBtn = document.getElementById("replay-btn");
+        const particlesLayer = document.getElementById("particles-layer");
+
+        const lightboxModal = document.getElementById("lightbox-modal");
+        const lightboxCard = document.getElementById("lightbox-card");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+        const lightboxClose = document.getElementById("lightbox-close");
+        const lightboxPrev = document.getElementById("lightbox-prev");
+        const lightboxNext = document.getElementById("lightbox-next");
+        const lightboxCounter = document.getElementById("lightbox-counter");
+
+        let loadingInterval = null;
+        let photoInterval = null;
+        let hideLoaderTimeout = null;
+        let currentLightboxIdx = 0;
+
+        let toastTimeout = null;
+        function mostrarToast(texto) {
+            const anterior = document.getElementById("sticker-toast");
+            if (anterior) anterior.remove();
+            if (toastTimeout) clearTimeout(toastTimeout);
+
+            const toast = document.createElement("div");
+            toast.id = "sticker-toast";
+            toast.className = "fixed bottom-8 left-1/2 z-50 max-w-[320px] w-max px-4 py-2.5 rounded-full bg-white/95 border border-skyPastel text-ink text-xs font-semibold shadow-lg text-center pointer-events-none toast-anim";
+            toast.textContent = texto;
+            document.body.appendChild(toast);
+
+            toastTimeout = setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 2400);
+        }
+
+        function cargarStickers() {
+            const mapaStickers = {
+                "sticker-cinnamoroll-1": STICKERS.cinnamoroll1,
+                "sticker-cinnamoroll-2": STICKERS.cinnamoroll2,
+                "sticker-miku-1": STICKERS.miku1,
+                "sticker-miku-2": STICKERS.miku2,
+                "sticker-chiikawa-1": STICKERS.chiikawa1,
+                "sticker-chiikawa-2": STICKERS.chiikawa2
+            };
+
+            Object.entries(mapaStickers).forEach(([id, src]) => {
+                const img = document.getElementById(id);
+                if (!img) return;
+                img.src = src;
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = FALLBACK_STICKER;
+                };
+            });
+
+            document.querySelectorAll(".sticker-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const msg = btn.getAttribute("data-msg") || "Te quiero mucho ♡";
+                    mostrarToast(msg);
+                    lanzarEstrellitas(10);
+                });
+            });
+        }
+
+        function renderizarGaleria() {
+            polaroidGallery.innerHTML = "";
+
+            FOTOS.forEach((foto, idx) => {
+                const rotacion = ROTACIONES[idx % ROTACIONES.length];
+                const washi = WASHIS[idx % WASHIS.length];
+                const alineacion = idx % 2 === 0 ? "self-start ml-2" : "self-end mr-2";
+
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = `polaroid-paper relative ${alineacion} w-[84%] max-w-[290px] p-3 pb-6 rounded-sm text-left transition-all duration-300 hover:scale-[1.02] focus:outline-none ${rotacion}`;
+                card.setAttribute("aria-label", `Ver foto: ${foto.texto}`);
+
+                const cinta = document.createElement("span");
+                cinta.className = `${washi} absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 ${idx % 2 === 0 ? "-rotate-2" : "rotate-2"} pointer-events-none`;
+
+                const frame = document.createElement("div");
+                frame.className = "w-full aspect-square overflow-hidden bg-skyLight";
+
+                const img = document.createElement("img");
+                img.src = foto.url;
+                img.alt = foto.texto;
+                img.loading = "lazy";
+                img.className = "w-full h-full object-cover";
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = FALLBACK_FOTO;
+                };
+
+                const caption = document.createElement("p");
+                caption.className = "font-hand text-2xl text-ink text-center mt-3 px-1 leading-snug";
+                caption.textContent = foto.texto;
+
+                frame.appendChild(img);
+                card.appendChild(cinta);
+                card.appendChild(frame);
+                card.appendChild(caption);
+
+                card.addEventListener("click", () => abrirLightbox(idx));
+                polaroidGallery.appendChild(card);
+            });
+        }
+
+        function renderizarMomentos() {
+            momentsList.innerHTML = "";
+
+            MOMENTOS.forEach((item, idx) => {
+                const li = document.createElement("li");
+                li.className = "py-4 first:pt-0 last:pb-0";
+
+                const numero = String(idx + 1).padStart(2, "0");
+
+                li.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="font-hand text-2xl text-skyBlue leading-none pt-0.5 shrink-0">${numero}.</span>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink leading-snug">${item.titulo}</h3>
+                            <p class="text-sm text-inkSoft leading-relaxed mt-1">${item.descripcion}</p>
+                        </div>
+                    </div>
+                `;
+                momentsList.appendChild(li);
+            });
+        }
+
+        function iniciarCarga() {
+            clearInterval(loadingInterval);
+            clearInterval(photoInterval);
+            clearTimeout(hideLoaderTimeout);
+
+            loadingScreen.classList.remove("hidden", "opacity-0", "pointer-events-none");
+            loaderBar.style.width = "0%";
+            loaderPercent.textContent = "0%";
+            loaderMessage.textContent = MENSAJES_CARGA[0];
+
+            loaderPolaroids.innerHTML = "";
+            const cards = FOTOS_LOADER.map((foto, idx) => {
+                const card = document.createElement("div");
+                const rot = ROTACIONES[idx % ROTACIONES.length];
+                card.className = `polaroid-paper absolute w-48 p-2.5 pb-5 rounded-sm transition-all duration-300 opacity-0 scale-95 pointer-events-none ${rot}`;
+                card.style.zIndex = "1";
+
+                const imgWrap = document.createElement("div");
+                imgWrap.className = "w-full aspect-square overflow-hidden bg-skyLight";
+
+                const img = document.createElement("img");
+                img.src = foto.url;
+                img.alt = foto.texto;
+                img.className = "w-full h-full object-cover";
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = FALLBACK_FOTO;
+                };
+
+                const txt = document.createElement("p");
+                txt.className = "font-hand text-lg text-ink text-center mt-2 leading-tight truncate transition-opacity duration-200 opacity-0";
+                txt.textContent = foto.texto;
+
+                imgWrap.appendChild(img);
+                card.appendChild(imgWrap);
+                card.appendChild(txt);
+                loaderPolaroids.appendChild(card);
+                return { card, txt };
+            });
+
+            let fotoActual = 0;
+            const mostrarSiguienteFoto = () => {
+                if (cards.length === 0) return;
+
+                if (fotoActual > 0 && fotoActual % cards.length === 0) {
+                    cards.forEach(({ card, txt }) => {
+                        card.classList.remove("opacity-100", "scale-100");
+                        card.classList.add("opacity-0", "scale-95");
+                        card.style.zIndex = "1";
+                        txt.classList.remove("opacity-100");
+                        txt.classList.add("opacity-0");
+                    });
+                } else {
+                    cards.forEach(({ txt }) => {
+                        txt.classList.remove("opacity-100");
+                        txt.classList.add("opacity-0");
+                    });
+                }
+
+                const { card, txt } = cards[fotoActual % cards.length];
+                card.style.zIndex = String(10 + fotoActual);
+                card.classList.remove("opacity-0", "scale-95");
+                card.classList.add("opacity-100", "scale-100");
+                txt.classList.remove("opacity-0");
+                txt.classList.add("opacity-100");
+                fotoActual++;
+            };
+
+            mostrarSiguienteFoto();
+            photoInterval = setInterval(mostrarSiguienteFoto, 2000);
+
+            let progreso = 0;
+            loadingInterval = setInterval(() => {
+                progreso = Math.min(100, progreso + 1);
+                loaderBar.style.width = `${progreso}%`;
+                loaderPercent.textContent = `${progreso}%`;
+
+                if (progreso >= 70) {
+                    loaderMessage.textContent = MENSAJES_CARGA[2];
+                } else if (progreso >= 35) {
+                    loaderMessage.textContent = MENSAJES_CARGA[1];
+                }
+
+                if (progreso >= 100) {
+                    clearInterval(loadingInterval);
+                    clearInterval(photoInterval);
+                    setTimeout(finalizarCarga, 200);
+                }
+            }, 80);
+        }
+
+        function finalizarCarga() {
+            clearInterval(loadingInterval);
+            clearInterval(photoInterval);
+
+            loadingScreen.classList.add("opacity-0", "pointer-events-none");
+            mainContent.classList.remove("opacity-0");
+            mainContent.classList.add("opacity-100");
+
+            hideLoaderTimeout = setTimeout(() => {
+                loadingScreen.classList.add("hidden");
+            }, 700);
+        }
+
+        function actualizarLightbox() {
+            const foto = FOTOS[currentLightboxIdx];
+            if (!foto) return;
+
+            lightboxImg.src = foto.url;
+            lightboxImg.alt = foto.texto;
+            lightboxImg.onerror = () => {
+                lightboxImg.onerror = null;
+                lightboxImg.src = FALLBACK_FOTO;
+            };
+            lightboxCaption.textContent = foto.texto;
+            lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${FOTOS.length}`;
+        }
+
+        function abrirLightbox(idx) {
+            currentLightboxIdx = idx;
+            actualizarLightbox();
+
+            lightboxModal.classList.remove("hidden");
+            lightboxModal.classList.add("flex");
+
+            requestAnimationFrame(() => {
+                lightboxModal.classList.remove("opacity-0");
+                lightboxCard.classList.remove("scale-95");
+                lightboxCard.classList.add("scale-100");
+            });
+        }
+
+        function cerrarLightbox() {
+            lightboxModal.classList.add("opacity-0");
+            lightboxCard.classList.remove("scale-100");
+            lightboxCard.classList.add("scale-95");
+
+            setTimeout(() => {
+                lightboxModal.classList.add("hidden");
+                lightboxModal.classList.remove("flex");
+            }, 300);
+        }
+
+        function navegarLightbox(direccion) {
+            currentLightboxIdx = (currentLightboxIdx + direccion + FOTOS.length) % FOTOS.length;
+            actualizarLightbox();
+        }
+
+        skipLoaderBtn.addEventListener("click", finalizarCarga);
+        replayBtn.addEventListener("click", () => {
+            generarFotosAleatorias();
+            renderizarGaleria();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            iniciarCarga();
+        });
+
+        lightboxClose.addEventListener("click", cerrarLightbox);
+        lightboxPrev.addEventListener("click", () => navegarLightbox(-1));
+        lightboxNext.addEventListener("click", () => navegarLightbox(1));
+        lightboxModal.addEventListener("click", (e) => {
+            if (e.target === lightboxModal) cerrarLightbox();
+        });
+        window.addEventListener("keydown", (e) => {
+            if (lightboxModal.classList.contains("hidden")) return;
+            if (e.key === "Escape") cerrarLightbox();
+            if (e.key === "ArrowLeft") navegarLightbox(-1);
+            if (e.key === "ArrowRight") navegarLightbox(1);
+        });
+
+        function crearParticula(suave = false) {
+            const simbolos = ["✦", "♡", "☁️", "♪", "✧"];
+            const colores = ["#79B8EC", "#48C9C0", "#F5CAD6", "#9BC9F2"];
+
+            const particula = document.createElement("span");
+            particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+            particula.style.position = "absolute";
+            particula.style.left = `${Math.random() * 100}vw`;
+            particula.style.top = "-5vh";
+            particula.style.fontSize = suave
+                ? `${11 + Math.random() * 10}px`
+                : `${14 + Math.random() * 14}px`;
+            particula.style.color = colores[Math.floor(Math.random() * colores.length)];
+
+            const duracion = suave
+                ? 5.5 + Math.random() * 3.5
+                : 2.4 + Math.random() * 2.2;
+            const delay = suave ? 0 : Math.random() * 0.7;
+
+            particula.style.animation = `fallSparkle ${duracion}s linear forwards`;
+            particula.style.animationDelay = `${delay}s`;
+            particlesLayer.appendChild(particula);
+
+            setTimeout(() => {
+                if (particula.parentNode) particula.remove();
+            }, (duracion + delay) * 1000 + 200);
+        }
+
+        function lanzarEstrellitas(cantidad = 12) {
+            for (let i = 0; i < cantidad; i++) {
+                crearParticula(false);
+            }
+        }
+
+        function iniciarLluviaContinua() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => crearParticula(true), i * 350);
+            }
+
+            setInterval(() => {
+                if (!document.hidden) {
+                    crearParticula(true);
+                }
+            }, 480);
+        }
+
+        const musicToggleBtn = document.getElementById("music-toggle-btn");
+        const musicDot = document.getElementById("music-dot");
+        const musicLabel = document.getElementById("music-label");
+
+        let audioCtx = null;
+        let musicInterval = null;
+        let isPlayingMusic = false;
+        let noteIndex = 0;
+
+        const MELODIA = [
+            523.25, 659.25, 783.99, 659.25,
+            587.33, 698.46, 880.00, 698.46,
+            523.25, 659.25, 783.99, 1046.50,
+            987.77, 783.99, 659.25, 587.33
+        ];
+
+        function tocarNota(freq) {
+            try {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.85);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.9);
+            } catch (err) {
+                console.error("Error reproduciendo nota:", err);
+            }
+        }
+
+        function alternarMusica() {
+            try {
+                if (!isPlayingMusic) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === "suspended") audioCtx.resume();
+
+                    isPlayingMusic = true;
+                    musicLabel.textContent = "♪ Pausar";
+                    musicDot.classList.add("animate-ping");
+
+                    tocarNota(MELODIA[noteIndex % MELODIA.length]);
+                    noteIndex++;
+                    musicInterval = setInterval(() => {
+                        tocarNota(MELODIA[noteIndex % MELODIA.length]);
+                        noteIndex++;
+                    }, 520);
+                } else {
+                    isPlayingMusic = false;
+                    clearInterval(musicInterval);
+                    musicLabel.textContent = "♪ Melodía";
+                    musicDot.classList.remove("animate-ping");
+                }
+            } catch (err) {
+                console.error("No se pudo iniciar el audio:", err);
+            }
+        }
+
+        musicToggleBtn.addEventListener("click", alternarMusica);
+
+        window.addEventListener("DOMContentLoaded", () => {
+            cargarStickers();
+            generarFotosAleatorias();
+            renderizarGaleria();
+            renderizarMomentos();
+            iniciarCarga();
+            iniciarLluviaContinua();
+        });
+    </script>
+</body>
+
+</html>
